@@ -1,10 +1,43 @@
 import React, { useState, useEffect } from "react";
 import { BookMarked, Eye, EyeOff } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const SignupPage = () => {
+  const navigate = useNavigate();
   const [theme, setTheme] = useState("light");
   const [showPassword, setShowPassword] = useState(false);
+
+  // email validation state
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
+
+  const validateEmail = (value) => {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(String(value).toLowerCase());
+  };
+
+  const handleEmailChange = (e) => {
+    const val = e.target.value;
+    setEmail(val);
+    if (!val) setEmailError("Email is required.");
+    else if (!validateEmail(val)) setEmailError("Enter a valid email address.");
+    else setEmailError("");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    // perform validation here (email/password etc.)
+    try {
+      // replace with real signup API call:
+      // const res = await api.signup({ name, email, password });
+      // if signup successful:
+      localStorage.setItem("justRegistered", "true");
+      navigate("/dashboard");
+    } catch (err) {
+      // show error to user
+      console.error(err);
+    }
+  };
 
   // Detect user theme
   useEffect(() => {
@@ -56,7 +89,7 @@ const SignupPage = () => {
             Create Your Account
           </h2>
 
-          <form className="space-y-5">
+          <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
               <label
                 htmlFor="name"
@@ -82,9 +115,16 @@ const SignupPage = () => {
               <input
                 type="email"
                 id="email"
+                value={email}
+                onChange={handleEmailChange}
+                onBlur={() => {
+                  if (!email) setEmailError("Email is required.");
+                  else if (!validateEmail(email)) setEmailError("Enter a valid email address.");
+                }}
                 placeholder="you@example.com"
                 className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-[#1a1a1a] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
               />
+              {emailError && <p className="text-red-500 text-sm mt-1">{emailError}</p>}
             </div>
 
              <div className="relative">
@@ -111,7 +151,8 @@ const SignupPage = () => {
 
             <button
               type="submit"
-              className="w-full bg-blue-600 dark:bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-all duration-200 shadow-md"
+              disabled={!email || !!emailError}
+              className={`w-full bg-blue-600 dark:bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 transition-all duration-200 shadow-md ${(!email || emailError) ? "opacity-60 cursor-not-allowed" : ""}`}
             >
               Sign Up
             </button>
