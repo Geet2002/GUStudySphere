@@ -128,7 +128,7 @@ const Dashboard = () => {
   // If user just registered, show only the suggestion card (Create or Join)
   if (justRegistered) {
     return (
-      <div className="min-h-screen bg-gray-100 dark:bg-[#0d0d0d] text-gray-900 dark:text-gray-100">
+      <div className="min-h-screen flex flex-col bg-gray-100 dark:bg-[#0d0d0d] text-gray-900 dark:text-gray-100">
         <header className="bg-white/80 dark:bg-[#121212]/80 shadow sticky top-0 z-40 border-b border-gray-200 dark:border-gray-800">
           <div className="container mx-auto px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -145,7 +145,7 @@ const Dashboard = () => {
           </div>
         </header>
 
-        <main className="container mx-auto px-6 py-24 flex items-center justify-center">
+        <main className="container mx-auto px-6 py-24 flex-1 flex items-center justify-center">
           <div className="bg-white dark:bg-[#121212] rounded-lg p-8 w-full max-w-2xl border border-gray-200 dark:border-gray-800 shadow-sm text-center">
             <h2 className="text-2xl font-semibold mb-3">Welcome to GUStudySphere!</h2>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
@@ -207,7 +207,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-[#0d0d0d] text-gray-900 dark:text-gray-100">
+    <div className="min-h-screen flex flex-col bg-gray-100 dark:bg-[#0d0d0d] text-gray-900 dark:text-gray-100">
       <header className="bg-white/80 dark:bg-[#121212]/80 shadow sticky top-0 z-40 border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -247,7 +247,7 @@ const Dashboard = () => {
         </div>
       </header>
 
-      <div className="container mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div className="container mx-auto px-6 py-8 flex-1 grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Sidebar: Communities */}
         <aside className="col-span-1">
           <div className="bg-white dark:bg-[#121212] rounded-lg p-4 border border-gray-200 dark:border-gray-800 shadow-sm">
