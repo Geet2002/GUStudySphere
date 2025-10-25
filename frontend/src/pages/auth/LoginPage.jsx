@@ -148,11 +148,6 @@ const LoginPage = () => {
           </p>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="text-center py-6 border-t border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-500 text-sm">
-        © {new Date().getFullYear()} Academia Hub. All rights reserved.
-      </footer>
     </div>
   );
 };
